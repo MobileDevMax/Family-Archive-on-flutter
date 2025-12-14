@@ -1,0 +1,95 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(FamilyArchiveApp());
+
+class FamilyArchiveApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Family Archive',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: ArchiveHomePage(),
+    );
+  }
+}
+
+class ArchiveHomePage extends StatelessWidget {
+  final List<FamilyEvent> events = [
+    FamilyEvent(
+      title: 'Grandma\'s Birthday',
+      date: '2023-05-15',
+      description: 'Celebrated Grandma\'s 80th birthday with family and friends.',
+      images: [
+        'https://via.placeholder.com/150', // replace with real image URLs
+        'https://via.placeholder.com/150',
+      ],
+    ),
+    FamilyEvent(
+      title: 'Vacation in the Mountains',
+      date: '2022-12-20',
+      description: 'A wonderful family trip to the mountains during winter.',
+      images: [
+        'https://via.placeholder.com/150',
+        'https://via.placeholder.com/150',
+        'https://via.placeholder.com/150',
+      ],
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Family Archive'),
+      ),
+      body: ListView.builder(
+        itemCount: events.length,
+        itemBuilder: (context, index) {
+          final event = events[index];
+          return Card(
+            margin: EdgeInsets.all(10),
+            child: ExpansionTile(
+              title: Text(event.title),
+              subtitle: Text(event.date),
+              children: [
+                Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Text(event.description),
+                ),
+                Container(
+                  height: 100,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: event.images.length,
+                    itemBuilder: (context, imageIndex) {
+                      return Padding(
+                        padding: EdgeInsets.all(4.0),
+                        child: Image.network(event.images[imageIndex]),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class FamilyEvent {
+  final String title;
+  final String date;
+  final String description;
+  final List<String> images;
+
+  FamilyEvent({
+    required this.title,
+    required this.date,
+    required this.description,
+    required this.images,
+  });
+}
